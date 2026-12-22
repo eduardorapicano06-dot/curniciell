@@ -35,11 +35,13 @@ addEventListener('scroll',scrollStory,{passive:true});
 addEventListener('resize',scrollStory);
 scrollStory();
 
-const names=['Rosso Curniciell','Lava Nera','Blu Partenope'];
-const variants=['','black','blue'];
+const names=['Rosso','Blu e rosso','Dorato'];
+const originals=['brand-rosso.png','brand-blu.png','brand-oro.png'];
+const photos=[...originals];
+const descriptions=['Rosso lucido dalla base alla punta.','Blu intenso con una punta di rosso.','Giallo dorato sul nero della pietra lavica.'];
 const quantities=[0,0,0];
 const dialog=q('dialog'),content=q('#content');
-let photo='corno.png';
+
 function openPanel(title){
  content.replaceChildren();
  const heading=document.createElement('h3');
@@ -49,9 +51,9 @@ function openPanel(title){
 }
 function image(i){
  const img=new Image();
- img.src=photo;
+ img.src=photos[i];
  img.alt='Anteprima '+names[i];
- img.className='photo '+variants[i];
+ img.className='photo';
  return img;
 }
 function action(label,handler,parent=content){
@@ -92,7 +94,7 @@ function catalog(){
    openPanel(name);
    content.append(image(i));
    const note=document.createElement('p');
-   note.textContent='Proposta di colore per la collezione in pietra lavica.';
+   note.textContent=descriptions[i];
    content.append(note);
    action('Aggiungi alla borsa demo',()=>{quantities[i]++;bag()});
   },q('.products'));
@@ -103,7 +105,7 @@ catalog();
 q('#custom').onclick=()=>{
  openPanel('Personalizza anteprima');
  content.append('Le immagini restano in questa pagina fino al prossimo aggiornamento.');
- ['Logo originale','Foto prodotto'].forEach((title,i)=>{
+ ['Logo',...names].forEach((title,i)=>{
   const label=document.createElement('label');
   label.textContent=title;
   const input=document.createElement('input');
@@ -113,10 +115,10 @@ q('#custom').onclick=()=>{
    const file=input.files[0];
    if(!file)return;
    const img=new Image();
-   img.alt='Curniciell';
+   img.alt=i?names[i-1]:'Curniciello';
    img.onload=()=>{
-    if(i===0)q('h1').replaceChildren(img);
-    else{photo=img.src;q('.split img').src=photo;catalog()}
+    if(i===0){q('h1').replaceChildren(img);q('.brand img').src=img.src}
+    else{photos[i-1]=img.src;if(i===1)q('.split img').src=img.src;catalog()}
    };
    img.onerror=()=>alert('Scegli una foto valida.');
    img.src=URL.createObjectURL(file);
@@ -125,9 +127,9 @@ q('#custom').onclick=()=>{
   content.append(label);
  });
  action('Ripristina anteprima',()=>{
-  q('h1').textContent='Curniciell';
-  photo='corno.png';
-  q('.split img').src=photo;
+  q('h1 img').src=q('.brand img').src='brand-logo.png';
+  originals.forEach((url,i)=>photos[i]=url);
+  q('.split img').src=photos[0];
   catalog();
   dialog.close();
  });

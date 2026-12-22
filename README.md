@@ -1,5 +1,7 @@
-# Curniciell
+# Curniciello
 
-Apri index.html nel browser tenendo tutti i file nella stessa cartella. Non servono dipendenze o compilazione.
+Apri index.html mantenendo gli altri file nella stessa cartella. Logo e foto delle varianti rossa, blu e rossa e dorata sono inclusi. Le sostituzioni dal footer durano fino alla ricarica.
 
-Prototipo statico con percorso a scorrimento, tre varianti dimostrative e borsa locale senza acquisti. La scritta è provvisoria. Il render generato e i colori simulati vanno sostituiti con le foto reali. Il comando nel footer permette di provare logo e foto nella sessione corrente. WordPress e WooCommerce sono previsti in una fase successiva.
+Il prototipo è statico. La borsa è dimostrativa e non invia ordini.
+
+[Guida all’identità del marchio](./BRAND_IDENTITY.md)
